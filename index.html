@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <title>گشادیسم نوین | Liquid Glass Hub</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+    body{min-height:100vh;background:radial-gradient(circle at 12% 15%,#38bdf842,transparent 42%),radial-gradient(circle at 88% 18%,#a855f742,transparent 42%),radial-gradient(circle at 50% 92%,#10b98138,transparent 48%),#070b14;color:#f8fafc;padding:20px}
+    .dashboard{width:100%;max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .glass-panel{background:#ffffff12;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid #ffffff33;border-radius:24px;padding:20px;box-shadow:0 20px 40px #0006,inset 0 1px 0 #ffffff59;min-width:0}
+    .full-span{grid-column:1/-1}.header-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    .brand h1{font-size:1.55rem}.brand span{font-size:.85rem;color:#ffffffad}
+    .clock-box{text-align:left;background:#ffffff14;padding:10px 16px;border-radius:18px;border:1px solid #ffffff29}
+    .clock-time{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}.clock-date{font-size:.78rem;color:#ffffffb3}
+    .search-box,.todo-form,.custom-link-form{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+    input,textarea{font:inherit}.search-input,.todo-input,.custom-link-form input,.notes-area{border:1px solid #ffffff3d;background:#0f172a99;color:#fff;outline:none}
+    .search-input{flex:1;min-width:190px;padding:12px 16px;border-radius:16px}
+    .search-input:focus,.todo-input:focus,.custom-link-form input:focus,.notes-area:focus{border-color:#38bdf8}
+    .section-title{font-size:.98rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;color:#e2e8f0;gap:8px}
+    .badge{font-size:.72rem;padding:3px 10px;border-radius:999px;background:#38bdf833;border:1px solid #38bdf866;color:#7dd3fc;white-space:nowrap}
+    .btn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .glass-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border-radius:16px;border:1px solid #ffffff38;background:linear-gradient(135deg,#ffffff24,#ffffff0d);color:#fff;text-decoration:none;cursor:pointer;text-align:right;transition:transform .15s,background .15s;min-width:0}
+    .glass-btn:hover{transform:translateY(-2px);background:#ffffff38}.btn-main{font-size:.9rem;font-weight:600}.btn-sub{font-size:.72rem;color:#ffffffa6;overflow-wrap:anywhere}
+    .action-pill,.todo-add-btn{padding:10px 14px;border-radius:14px;border:1px solid #ffffff4d;background:#ffffff26;color:#fff;font-weight:600;cursor:pointer}
+    .action-pill:hover,.todo-add-btn:hover{background:#ffffff40}.pill-google{background:linear-gradient(135deg,#3b82f68c,#10b98173)}
+    .notes-area{width:100%;height:175px;padding:12px;border-radius:16px;line-height:1.65;resize:vertical}
+    .notes-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.notes-hint{font-size:.75rem;color:#ffffff99}
+    .todo-form{margin:0 0 10px}.todo-input{flex:1;min-width:0;padding:9px 12px;border-radius:14px;font-size:.85rem}
+    .todo-list{list-style:none;max-height:190px;overflow:auto;display:flex;flex-direction:column;gap:7px}
+    .todo-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:13px;background:#ffffff10;border:1px solid #ffffff20;font-size:.84rem}
+    .todo-label{display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;overflow-wrap:anywhere}.todo-done{text-decoration:line-through;opacity:.55}
+    .todo-del{background:transparent;border:0;color:#ffffffb3;cursor:pointer;font-size:1.1rem;padding:0 4px}
+    .custom-link-form{margin:0 0 12px}.custom-link-form input{flex:1;min-width:150px;padding:9px 12px;border-radius:13px;font-size:.84rem}
+    .empty{color:#ffffff8c;font-size:.8rem;padding:8px 2px}
+    @media(max-width:980px){.dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:680px){body{padding:12px}.dashboard{grid-template-columns:1fr}.full-span{grid-column:auto}.glass-panel{padding:16px}.brand h1{font-size:1.35rem}.clock-box{text-align:right}}
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" preload="none" loop>
+    <source src="https://aod.musiciom.ir/music/03/06/Reza%20Pishro%20%20-%20Hadess%20-%20320.mp3?host=dibasmusic.com" type="audio/mpeg">
+  </audio>
+
+  <main class="dashboard">
+    <section class="glass-panel full-span">
+      <div class="header-bar">
+        <div class="brand">
+          <h1>گشادیسم نوین</h1>
+          <span>میز کار شیشه‌ای برای جستجو، نوت‌نویسی و ابزارهای روزانه</span>
+        </div>
+        <div class="clock-box"><div class="clock-time" id="clockTime">--:--:--</div><div class="clock-date" id="clockDate">...</div></div>
+      </div>
+      <form class="search-box" id="searchForm">
+        <input id="searchQuery" class="search-input" type="search" placeholder="عبارت مورد نظر را بنویسید..." aria-label="عبارت جستجو">
+        <button class="action-pill pill-google" type="submit">جستجو در گوگل</button>
+        <button class="action-pill" type="button" data-search="youtube">یوتیوب</button>
+        <button class="action-pill" type="button" data-search="wiki">ویکی‌پدیا</button>
+      </form>
+    </section>
+
+    <section class="glass-panel">
+      <div class="section-title"><span>دسترسی به سایت‌ها</span><span class="badge">سازگار با اندروید</span></div>
+      <div class="btn-grid">
+        <a class="glass-btn" href="https://www.google.com" target="_blank" rel="noopener noreferrer"><span class="btn-main">Google</span><span class="btn-sub">باز کردن گوگل</span></a>
+        <a class="glass-btn" href="https://www.microsoft.com/edge" target="_blank" rel="noopener noreferrer"><span class="btn-main">Microsoft Edge</span><span class="btn-sub">صفحه مرورگر Edge</span></a>
+        <a class="glass-btn" href="https://zarebin.ir/" target="_blank" rel="noopener noreferrer"><span class="btn-main">ذره‌بین</span><span class="btn-sub">zarebin.ir</span></a>
+        <a class="glass-btn" href="https://gerdoo.me/" target="_blank" rel="noopener noreferrer"><span class="btn-main">مرورگر گردو</span><span class="btn-sub">gerdoo.me</span></a>
+        <a class="glass-btn" href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer"><span class="btn-main">Google Chrome</span><span class="btn-sub">صفحه مرورگر Chrome</span></a>
+        <button class="glass-btn" type="button" id="musicButton"><span class="btn-main" id="musicLabel">▶ پخش موسیقی</span><span class="btn-sub">پخش با اجازه کاربر</span></button>
+      </div>
+      <p class="notes-hint" style="margin-top:10px">این دکمه‌ها سایت‌ها را باز می‌کنند؛ از داخل یک صفحه وب نمی‌توان برنامه‌های نصب‌شده گوشی یا کامپیوتر را مستقیماً اجرا کرد.</p>
+    </section>
+
+    <section class="glass-panel">
+      <div class="section-title"><span>دفترچه نوت‌نویسی</span><span class="badge">ذخیره خودکار</span></div>
+      <textarea id="quickNotes" class="notes-area" placeholder="نوت‌ها، ایده‌ها یا متن‌های خود را اینجا بنویسید..."></textarea>
+      <div class="notes-footer"><span class="notes-hint">ذخیره فقط روی همین دستگاه و مرورگر</span><button type="button" class="todo-add-btn" id="clearNotes">پاک کردن</button></div>
+    </section>
+
+    <section class="glass-panel">
+      <div class="section-title"><span>لیست کارهای روزانه</span><span class="badge">تیک بزنید</span></div>
+      <form class="todo-form" id="todoForm"><input id="todoInput" class="todo-input" maxlength="180" placeholder="کار جدید..." aria-label="کار جدید"><button class="todo-add-btn" type="submit">افزودن</button></form>
+      <ul class="todo-list" id="todoList"></ul>
+    </section>
+
+    <section class="glass-panel full-span">
+      <div class="section-title"><span>میانبرهای دلخواه</span><span class="badge">یک کلیک</span></div>
+      <form class="custom-link-form" id="customLinkForm">
+        <input id="customTitle" maxlength="50" placeholder="عنوان میانبر (مثلاً آپارات)" aria-label="عنوان میانبر">
+        <input id="customUrl" type="text" inputmode="url" placeholder="آدرس سایت (مثلاً https://www.aparat.com)" aria-label="آدرس سایت">
+        <button class="todo-add-btn" type="submit">ثبت میانبر</button>
+      </form>
+      <div class="btn-grid" id="shortcutsGrid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+        <a class="glass-btn" href="https://translate.google.com" target="_blank" rel="noopener noreferrer"><span class="btn-main">مترجم گوگل</span><span class="btn-sub">ترجمه سریع</span></a>
+        <a class="glass-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer"><span class="btn-main">یوتیوب</span><span class="btn-sub">ویدیو و آموزش</span></a>
+        <a class="glass-btn" href="https://web.eitaa.com" target="_blank" rel="noopener noreferrer"><span class="btn-main">ایتا تحت وب</span><span class="btn-sub">پیام‌رسان</span></a>
+        <a class="glass-btn" href="https://web.telegram.org" target="_blank" rel="noopener noreferrer"><span class="btn-main">تلگرام وب</span><span class="btn-sub">پیام‌رسان</span></a>
+        <a class="glass-btn" href="https://www.farsnews.ir" target="_blank" rel="noopener noreferrer"><span class="btn-main">خبرگزاری فارس</span><span class="btn-sub">اخبار روز</span></a>
+        <a class="glass-btn" href="https://fa.wikipedia.org" target="_blank" rel="noopener noreferrer"><span class="btn-main">ویکی‌پدیا</span><span class="btn-sub">دانشنامه</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const safeRead = (key, fallback) => {
+      try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); }
+      catch { return fallback; }
+    };
+    const safeWrite = (key, value) => {
+      try { localStorage.setItem(key, JSON.stringify(value)); }
+      catch { alert("ذخیره‌سازی در این مرورگر در دسترس نیست."); }
+    };
+
+    function updateClock() {
+      const now = new Date();
+      $("clockTime").textContent = now.toLocaleTimeString("fa-IR", {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+      $("clockDate").textContent = now.toLocaleDateString("fa-IR", {weekday:"long",year:"numeric",month:"long",day:"numeric"});
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const notes = $("quickNotes");
+    notes.value = localStorage.getItem("glass_quick_notes") || "";
+    notes.addEventListener("input", () => {
+      try { localStorage.setItem("glass_quick_notes", notes.value); } catch {}
+    });
+    $("clearNotes").addEventListener("click", () => {
+      notes.value = "";
+      try { localStorage.removeItem("glass_quick_notes"); } catch {}
+    });
+
+    let todos = safeRead("glass_todos", []);
+    if (!Array.isArray(todos)) todos = [];
+    function renderTodos() {
+      const list = $("todoList");
+      list.replaceChildren();
+      if (!todos.length) {
+        const empty = document.createElement("li");
+        empty.className = "empty";
+        empty.textContent = "هنوز کاری اضافه نشده است.";
+        list.append(empty);
+      }
+      todos.forEach((item, index) => {
+        const li = document.createElement("li"); li.className = "todo-item";
+        const label = document.createElement("label"); label.className = "todo-label";
+        const checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.checked = Boolean(item.done);
+        checkbox.addEventListener("change", () => { todos[index].done = checkbox.checked; safeWrite("glass_todos", todos); renderTodos(); });
+        const span = document.createElement("span"); span.textContent = item.text || "";
+        if (item.done) span.className = "todo-done";
+        label.append(checkbox, span);
+        const del = document.createElement("button"); del.type = "button"; del.className = "todo-del"; del.textContent = "×"; del.setAttribute("aria-label","حذف کار");
+        del.addEventListener("click", () => { todos.splice(index, 1); safeWrite("glass_todos", todos); renderTodos(); });
+        li.append(label, del); list.append(li);
+      });
+    }
+    $("todoForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = $("todoInput"); const text = input.value.trim();
+      if (!text) return;
+      todos.unshift({text, done:false}); safeWrite("glass_todos", todos); input.value = ""; renderTodos();
+    });
+    renderTodos();
+
+    let customLinks = safeRead("glass_custom_links", []);
+    if (!Array.isArray(customLinks)) customLinks = [];
+    function renderCustomLinks() {
+      document.querySelectorAll(".custom-shortcut-item").forEach(el => el.remove());
+      customLinks.forEach(link => {
+        const a = document.createElement("a");
+        a.className = "glass-btn custom-shortcut-item";
+        a.href = link.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        const title = document.createElement("span"); title.className = "btn-main"; title.textContent = link.title;
+        const sub = document.createElement("span"); sub.className = "btn-sub"; sub.textContent = "میانبر دلخواه";
+        a.append(title, sub); $("shortcutsGrid").append(a);
+      });
+    }
+    $("customLinkForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const title = $("customTitle").value.trim();
+      let rawUrl = $("customUrl").value.trim();
+      if (!title || !rawUrl) return;
+      if (!/^https?:\/\//i.test(rawUrl)) rawUrl = "https://" + rawUrl;
+      let parsed;
+      try { parsed = new URL(rawUrl); } catch { alert("آدرس واردشده معتبر نیست."); return; }
+      if (!["http:", "https:"].includes(parsed.protocol)) { alert("فقط لینک‌های http و https مجاز هستند."); return; }
+      customLinks.push({title, url:parsed.href});
+      safeWrite("glass_custom_links", customLinks);
+      $("customTitle").value = ""; $("customUrl").value = ""; renderCustomLinks();
+    });
+    renderCustomLinks();
+
+    function search(engine) {
+      const q = $("searchQuery").value.trim();
+      const encoded = encodeURIComponent(q);
+      const urls = {
+        google: q ? "https://www.google.com/search?q=" + encoded : "https://www.google.com",
+        youtube: q ? "https://www.youtube.com/results?search_query=" + encoded : "https://www.youtube.com",
+        wiki: q ? "https://fa.wikipedia.org/wiki/Special:Search?search=" + encoded : "https://fa.wikipedia.org"
+      };
+      window.open(urls[engine], "_blank", "noopener,noreferrer");
+    }
+    $("searchForm").addEventListener("submit", e => { e.preventDefault(); search("google"); });
+    document.querySelectorAll("[data-search]").forEach(button => button.addEventListener("click", () => search(button.dataset.search)));
+
+    const audio = $("bgMusic");
+    $("musicButton").addEventListener("click", async () => {
+      try {
+        if (audio.paused) { await audio.play(); $("musicLabel").textContent = "❚❚ توقف موسیقی"; }
+        else { audio.pause(); $("musicLabel").textContent = "▶ پخش موسیقی"; }
+      } catch {
+        alert("پخش موسیقی ممکن نشد. ممکن است لینک آهنگ در دسترس نباشد.");
+      }
+    });
+    audio.addEventListener("ended", () => $("musicLabel").textContent = "▶ پخش موسیقی");
+    audio.addEventListener("pause", () => $("musicLabel").textContent = "▶ پخش موسیقی");
+    audio.addEventListener("play", () => $("musicLabel").textContent = "❚❚ توقف موسیقی");
+  </script>
+</body>
+</html>
